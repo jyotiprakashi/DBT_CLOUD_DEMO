@@ -1,0 +1,34 @@
+{{ config(materialized='table') }}
+
+  select
+  
+    ORDER_ID,
+
+    CUSTOMER_ID,
+
+    PRODUCT_ID,
+
+    CAST(ORDER_DATE AS DATE)           AS ORDER_DATE,
+
+    QUANTITY,
+
+    UNIT_PRICE,
+
+    DISCOUNT,
+
+    TOTAL_AMOUNT,
+
+    UPPER(TRIM(ORDER_STATUS))          AS ORDER_STATUS,
+
+    TOTAL_AMOUNT + DISCOUNT            AS GROSS_AMOUNT,
+
+    TOTAL_AMOUNT - DISCOUNT            AS NET_AMOUNT,
+
+    SOURCE_FILE_NAME,
+
+    LOAD_TIMESTAMP
+
+FROM DBT_CLOUD.RAW_SCHEMA.RAW_ORDERS
+
+
+WHERE ORDER_ID IS NOT NULL
